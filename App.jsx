@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, Text, View, Image, Button } from 'react-native';
 
 function App() {
+  const [count, setCount] = useState(0); // ✅ inside component
+
   return (
     <View style={styles.container}>
       {/* Main Title */}
@@ -31,12 +33,33 @@ function App() {
 
       {/* Button Component */}
       <View style={styles.buttonContainer}>
-        <Button
-          title="Click Me"
-          onPress={() => alert('Button Pressed!')}
-          color="green"
-        />
+        <View>
+          <Button
+            title="Click Me"
+            onPress={() => alert('Button Pressed!')}
+            color="green"
+          />
+        </View>
+        <View style={{
+          marginTop: 10
+        }}>
+          <Button
+            title="Submit"
+            color="blue"
+            style={{ marginTop: 10 }}
+            onPress={() => {
+              const newCount = count + 1;
+              setCount(newCount);
+              alert('button pressed ' + newCount + ' times');
+            }}
+          />
+        </View>
       </View>
+
+      {/* Display count */}
+      <Text style={[styles.mytext, { textAlign: 'center' }]}>
+        Count: {count}
+      </Text>
     </View>
   );
 }
